@@ -7,21 +7,20 @@ import java.util.*;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
-
+//import com.google.gson.Gson;
+//import java.sql.*;
 public class App {
 
     public static void main(String[] args) throws Exception {
         
-     try {
-            Scanner user = new Scanner(System.in);
+     try(Scanner teclado = new Scanner(System.in)) {
             System.out.println("Entrar com username: ");
-            String username = user.nextLine();
-            Scanner pass = new Scanner(System.in);
+            String username = teclado.nextLine();
             System.out.println("Entrar com password: ");
-            String password = pass.nextLine();
+            String password = teclado.nextLine();
             System.out.print("username: " + username + ", password: " + password + "\n");
             //Clima latlong = new Clima(52.5200, 13.4050); //Berlin
-            URI uri = new URI("https://api.meteomatics.com/2025-11-08T00:00:00Z/wind_gusts_10m_1h:ms/52.5200,13.4050/json");
+            URI uri = new URI("https://api.meteomatics.com/todayT00Z/precip_24h:mm/52.5200,13.4050/json");
             URL url = uri.toURL();
             String credentials = username + ":" + password;
             String encoding = Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
@@ -44,8 +43,13 @@ public class App {
             while ((inputStr = streamReader.readLine()) != null) {
             responseStrBuilder.append(inputStr);
             }
+            String jsonString = responseStrBuilder.toString();
+            System.out.print(jsonString);
 
-            System.out.print(responseStrBuilder.toString());
+            Database db = new Database();
+            db.salvarJSON(jsonString);
+            System.out.println("\n Processo concluído!");
+
         } catch (Exception e) {
             e.printStackTrace();
         }

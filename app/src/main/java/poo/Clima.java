@@ -36,7 +36,6 @@ public class Clima {
         this.Longitude = longitude;
     }
 
-  
     public String toString() {
         return "clima [Latitude=" + Latitude + ", Longitude=" + Longitude + ", Time=" + Time + ", Format=" + Format  + "]";
     }
